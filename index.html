@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHE — Documentación TFD para Modders</title>
+<style>
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --surface2: #0f3460;
+  --accent: #e94560;
+  --text: #e0e0e0;
+  --text2: #a0a0a0;
+  --code-bg: #0d1117;
+  --border: #2a2a4a;
+  --green: #7ec699;
+  --yellow: #e6c444;
+  --blue: #6cb4ee;
+  --red: #f4707a;
+  --orange: #f0a060;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+  display: flex; min-height: 100vh;
+}
+nav {
+  width: 280px; min-width: 280px; background: var(--surface);
+  border-right: 1px solid var(--border); padding: 20px 0;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+nav h2 {
+  font-size: 1.1em; padding: 0 20px 16px; color: var(--accent);
+  border-bottom: 1px solid var(--border); margin-bottom: 8px;
+}
+nav a {
+  display: block; padding: 6px 20px; color: var(--text2); text-decoration: none;
+  font-size: 0.9em; border-left: 3px solid transparent; transition: .15s;
+}
+nav a:hover, nav a:active { color: var(--text); border-left-color: var(--accent); }
+nav a.sec { padding-left: 36px; font-size: 0.85em; }
+main {
+  flex: 1; padding: 40px 48px; max-width: 960px; overflow-y: auto;
+}
+h1 { font-size: 2em; color: var(--accent); margin-bottom: 8px; }
+h2 {
+  font-size: 1.5em; color: var(--text); margin-top: 40px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 6px;
+}
+h3 { font-size: 1.15em; color: var(--blue); margin-top: 24px; margin-bottom: 8px; }
+h4 { font-size: 1em; color: var(--yellow); margin-top: 16px; margin-bottom: 6px; }
+p, li { font-size: 0.95em; max-width: 72ch; }
+p { margin-bottom: 10px; }
+ul { margin-bottom: 12px; padding-left: 20px; }
+a { color: var(--blue); }
+code {
+  background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.9em; color: var(--yellow);
+}
+pre {
+  background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px 20px; overflow-x: auto;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85em; line-height: 1.55; margin-bottom: 16px;
+}
+pre .kw { color: #ff79c6; }
+pre .str { color: #f1fa8c; }
+pre .num { color: #bd93f9; }
+pre .cmt { color: #6272a4; font-style: italic; }
+pre .type { color: #8be9fd; }
+table {
+  border-collapse: collapse; width: 100%; margin-bottom: 20px;
+  font-size: 0.9em;
+}
+th, td { text-align: left; padding: 8px 12px; border: 1px solid var(--border); }
+th { background: var(--surface2); color: var(--accent); font-weight: 600; }
+td { background: var(--surface); }
+td code { font-size: 0.85em; }
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 3px;
+  font-size: 0.8em; font-weight: 600; margin-right: 4px;
+}
+.tag-r { background: #3a1a1a; color: var(--red); }
+.tag-g { background: #1a3a1a; color: var(--green); }
+.tag-b { background: #1a1a3a; color: var(--blue); }
+.tag-y { background: #3a3a1a; color: var(--yellow); }
+.note {
+  background: var(--surface2); border-left: 4px solid var(--blue);
+  padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; font-size: 0.9em;
+}
+.warn {
+  background: #3a2a1a; border-left: 4px solid var(--orange);
+  padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; font-size: 0.9em;
+}
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+  nav { width: 100%; min-width: 0; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+  main { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <h2>RHE Documentación</h2>
+  <a href="#intro">Introducción</a>
+  <a href="#sintaxis" class="sec">Sintaxis TFD</a>
+  <a href="#estructura">Estructura de Directorios</a>
+  <a href="#provincias">Provincias</a>
+  <a href="#estados">Estados</a>
+  <a href="#paises">Países</a>
+  <a href="#personajes">Personajes</a>
+  <a href="#edificios">Edificios</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#tecnologias">Tecnologías</a>
+  <a href="#gobiernos">Gobiernos</a>
+  <a href="#leyes">Leyes</a>
+  <a href="#ideologias">Ideologías</a>
+  <a href="#culturas">Culturas y Religiones</a>
+  <a href="#monedas">Monedas</a>
+  <a href="#eventos">Eventos</a>
+  <a href="#rasgos">Rasgos</a>
+  <a href="#dinastias">Dinastías</a>
+  <a href="#pops">Población (Pops)</a>
+  <a href="#bookmarks">Bookmarks</a>
+  <a href="#historia">Bloques de Historia</a>
+  <a href="#variables">Sistema de Variables</a>
+  <a href="#config">Configuración</a>
+  <a href="#convenciones">Convenciones</a>
+</nav>
+
+<!-- ═══════════════ CONTENIDO ═══════════════ -->
+<main>
+
+<h1>📜 Documentación del Motor RHE</h1>
+<p style="color:var(--text2);font-size:1.1em;margin-bottom:24px">
+  Guía completa del formato <strong>TFD</strong> (TitanForge Definition) del
+  <strong>Prinz Heinrich Strategy Engine</strong>. Orientada a modders con
+  experiencia previa en juegos de Paradox Interactive.
+</p>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="intro">1. Introducción</h2>
+
+<p>
+  RHE usa archivos <code>.tfd</code> para definir <strong>todo</strong> el contenido del
+  juego: provincias, países, edificios, tecnologías, eventos, personajes, etc.
+  También acepta <code>.txt</code> y <code>.pdx</code> por compatibilidad.
+</p>
+
+<p>
+  Si has moddeado Hearts of Iron IV, Europa Universalis IV, Crusader Kings 3 o
+  Victoria 3, la sintaxis te resultará <strong>inmediatamente familiar</strong>.
+  La diferencia principal es que RHE unifica todos los formatos de Paradox en un
+  solo sistema de parseo consistente.
+</p>
+
+<div class="note">
+  <strong>💡 Tip:</strong> Los archivos deben guardarse en <strong>UTF-8 con BOM</strong>.
+  Si usas ANSI o Windows-1252, los caracteres especiales (ℳ, ₽, £, acentos) se
+  corromperán y el parser fallará.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="sintaxis">2. Sintaxis TFD</h2>
+
+<h3>2.1 Comentarios</h3>
+<pre><span class="cmt"># Esto es un comentario de línea (estilo Paradox)</span>
+<span class="cmt">/* Esto es un comentario de bloque (estilo C) */</span></pre>
+
+<h3>2.2 Tipos de Valor</h3>
+<table>
+<tr><th>Tipo</th><th>Ejemplos</th><th>Notas</th></tr>
+<tr><td>String</td><td><code>"CHL_NAME"</code></td><td>Soporta escapes: <code>\n</code>, <code>\t</code>, <code>\"</code></td></tr>
+<tr><td>Entero</td><td><code>42</code>, <code>-7</code></td><td>64-bit con signo</td></tr>
+<tr><td>Float</td><td><code>3.14</code>, <code>-0.5</code>, <code>.15</code></td><td>64-bit; el punto decimal inicial es válido</td></tr>
+<tr><td>Booleano</td><td><code>yes</code>, <code>no</code>, <code>true</code>, <code>false</code></td><td>Las 4 formas son equivalentes</td></tr>
+<tr><td>Identificador</td><td><code>CHL</code>, <code>scope:var</code>, <code>@COST</code></td><td>Letras, números, guiones, <code>:</code> y <code>@</code></td></tr>
+<tr><td>Fecha</td><td><code>1886.9.18</code></td><td>Formato <code>año.mes.día</code>; se detecta automáticamente</td></tr>
+</table>
+
+<h3>2.3 Operadores</h3>
+<table>
+<tr><th>Op</th><th>Significado</th><th>Op</th><th>Significado</th></tr>
+<tr><td><code>=</code></td><td>Asignación</td><td><code>==</code></td><td>Igualdad</td></tr>
+<tr><td><code>!=</code></td><td>Distinto</td><td><code>&gt;=</code></td><td>Mayor o igual</td></tr>
+<tr><td><code>&lt;=</code></td><td>Menor o igual</td><td><code>&gt;</code> / <code>&lt;</code></td><td>Mayor / Menor</td></tr>
+<tr><td><code>?=</code></td><td colspan="3">"Quizás igual" (sintaxis Paradox, ignora si ya existe)</td></tr>
+</table>
+
+<h3>2.4 Delimitadores</h3>
+<pre>{ }    → Bloque / objeto anidado
+[ ]    → Array / lista
+,      → Separador en listas (opcional, el espacio también separa)</pre>
+
+<h3>2.5 Formatos de Archivo</h3>
+<p>El parser detecta automáticamente 3 formatos:</p>
+
+<h4>Formato A — Objeto con nombre</h4>
+<pre><span class="type">country</span> CHL {
+    name = <span class="str">"CHL_NAME"</span>
+    prestige = <span class="num">900.0</span>
+}</pre>
+
+<h4>Formato B — Objeto anónimo con =</h4>
+<pre><span class="type">state</span> = {
+    id = <span class="num">1</span>
+    name = <span class="str">"STATE_1"</span>
+}</pre>
+
+<h4>Formato C — Flat File (asignaciones sueltas)</h4>
+<pre>capital = <span class="num">64</span>
+set_stability = <span class="num">0.70</span>
+<span class="num">1886.9.18</span> = { ... }</pre>
+
+<div class="note">
+  <strong>💡 Tip:</strong> No necesitas declarar el formato. El parser lo detecta
+  automáticamente al leer el archivo.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="estructura">3. Estructura de Directorios</h2>
+
+<pre>game_root/
+├── common/
+│   ├── countries/         → <span class="type">country</span> (CHL.tfd, PER.tfd)
+│   ├── provinces/         → <span class="type">province</span> (provinces_CHL.tfd)
+│   ├── states/            → <span class="type">state</span> (Arica.tfd)
+│   ├── buildings/         → <span class="type">building</span> + building_category
+│   ├── resources/         → <span class="type">resource</span> (metals.tfd, timber.tfd)
+│   ├── technologies/      → <span class="type">tech</span> (tech_mining_industry.tfd)
+│   ├── technology_cat/    → <span class="type">tech_category</span> + <span class="type">era</span>
+│   ├── currencies/        → <span class="type">currency</span> (currencies.tfd)
+│   ├── governments/       → <span class="type">government</span> + <span class="type">faction</span>
+│   ├── laws/              → <span class="type">law</span>
+│   ├── ideologies/        → <span class="type">ideology</span>
+│   ├── cultures/          → <span class="type">culture</span> + culture_group
+│   ├── religions/         → <span class="type">religion</span>
+│   ├── traits/            → <span class="type">trait</span>
+│   ├── dynasties/         → <span class="type">dynasty</span>
+│   ├── characters/        → <span class="type">character</span>
+│   ├── pop_types/         → <span class="type">pop_stratum</span>
+│   ├── bookmarks/         → <span class="type">bookmark</span>
+│   ├── bookmark_countries/→ <span class="type">bookmark_country</span>
+│   └── variable_defs/     → <span class="type">variable_def</span>
+├── events/                → <span class="type">event</span> (recursivo)
+├── config/                → <span class="type">config</span>
+└── map/                   → strategic_region, supply_area
+</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="provincias">4. Provincias</h2>
+
+<p>Definen cada celda del mapa. Se cargan desde <code>common/provinces/</code>.</p>
+
+<pre><span class="type">province</span> Arica {
+    name       = <span class="str">"PROVINCE_ARICA_NAME"</span>
+    desc       = <span class="str">"PROVINCE_ARICA_DESC"</span>
+    <span class="kw">id</span>         = <span class="num">13</span>               <span class="cmt"># ID numérico para el mapa BMP</span>
+    color      = { <span class="num">255 60 80</span> }     <span class="cmt"># RGB en el province map</span>
+
+    terrain    = coastal_hills     <span class="cmt"># ID de TerrainDef</span>
+    is_coastal = <span class="kw">true</span>
+    is_sea     = <span class="kw">false</span>
+
+    <span class="cmt"># Recursos naturales</span>
+    resources  = [
+        COPPER_ORE   { reserves = <span class="num">12500000.0</span> }
+        DIATOMEAS    { reserves = <span class="num">3500000.0</span> }
+    ]
+
+    <span class="cmt"># Edificios iniciales</span>
+    building_slots = <span class="num">12</span>
+    buildings      = { PORT_I }
+
+    <span class="cmt"># Variables de juego</span>
+    manpower    = <span class="num">5000.0</span>
+    development = <span class="num">3</span>
+    population  = <span class="num">75000</span>
+
+    state = { <span class="num">1</span> }           <span class="cmt"># ID de estado al que pertenece</span>
+
+    history { ... }           <span class="cmt"># Bloque de historia (ver sección 18)</span>
+}</pre>
+
+<table>
+<tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+<tr><td><code>name</code></td><td>string</td><td>Clave de localización</td></tr>
+<tr><td><code>desc</code></td><td>string</td><td>Clave de descripción localizada</td></tr>
+<tr><td><code>id</code></td><td>int</td><td>ID numérico único (indexa el BMP de provincias)</td></tr>
+<tr><td><code>color</code></td><td>rgb</td><td>Color en el mapa de provincias</td></tr>
+<tr><td><code>terrain</code></td><td>id</td><td>Tipo de terreno (referencia a TerrainDef)</td></tr>
+<tr><td><code>is_coastal</code></td><td>bool</td><td>¿Tiene costa?</td></tr>
+<tr><td><code>is_sea</code></td><td>bool</td><td>¿Es mar? (no participa en economía)</td></tr>
+<tr><td><code>resources</code></td><td>array</td><td>Lista de depósitos: <code>RECURSO { reserves = N }</code></td></tr>
+<tr><td><code>buildings</code></td><td>array</td><td>Edificios presentes al inicio</td></tr>
+<tr><td><code>building_slots</code></td><td>int</td><td>Máximo de slots de construcción</td></tr>
+<tr><td><code>manpower</code></td><td>double</td><td>Manpower base de la provincia</td></tr>
+<tr><td><code>development</code></td><td>double</td><td>Nivel de desarrollo (0-10)</td></tr>
+<tr><td><code>population</code></td><td>double</td><td>Población total</td></tr>
+<tr><td><code>state</code></td><td>array</td><td>IDs de estado al que pertenece</td></tr>
+<tr><td><code>history</code></td><td>block</td><td>Bloque de historia con eventos fechados</td></tr>
+</table>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="estados">5. Estados</h2>
+
+<p>Agrupan provincias. Se cargan desde <code>common/states/</code>.</p>
+
+<pre><span class="type">state</span> STATE_1 {
+    <span class="kw">id</span>        = <span class="num">1</span>
+    name      = <span class="str">"STATE_ARICA_NAME"</span>
+    color     = { <span class="num">120 50 190</span> }
+    provinces = { <span class="num">12 13 15 14</span> }    <span class="cmt"># IDs de provincia (orden no importa)</span>
+    history   { ... }
+}</pre>
+
+<table>
+<tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+<tr><td><code>id</code></td><td>int</td><td>ID numérico único del estado</td></tr>
+<tr><td><code>name</code></td><td>string</td><td>Clave de localización</td></tr>
+<tr><td><code>color</code></td><td>rgb</td><td>Color en el mapa político</td></tr>
+<tr><td><code>provinces</code></td><td>array</td><td>IDs de provincia que lo componen</td></tr>
+<tr><td><code>history</code></td><td>block</td><td>Bloque de historia (dueño, controlador, cores)</td></tr>
+</table>
+
+<div class="warn">
+  <strong>⚠️ Importante:</strong> Cada provincia debe estar en exactamente UN estado. Si una provincia no está asignada a ningún estado, no tendrá dueño ni controlador y no participará en la simulación.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="paises">6. Países</h2>
+
+<p>Se cargan desde <code>common/countries/</code> (un archivo por país).</p>
+
+<pre><span class="type">country</span> CHL {
+    name       = <span class="str">"CHL_NAME"</span>
+    flag       = CHL
+    color      = { <span class="num">251 71 95</span> }
+    capital    = STATE_1
+
+    <span class="cmt"># Economía y demografía</span>
+    prestige   = <span class="num">900.0</span>
+    treasury   = <span class="num">2500000.0</span>
+    manpower   = <span class="num">35000</span>
+    stability  = <span class="num">0.72</span>
+    war_support = <span class="num">0.35</span>
+
+    <span class="cmt"># Moneda</span>
+    currency   = CLP
+
+    independence_day = <span class="num">4.9.1811</span>
+
+    history {
+        <span class="num">4.9.1811</span> = { }
+        <span class="num">18.9.1886</span> = {
+            head_of_state = JOSE_MANUEL_BALMACEDA
+            government    = PRESIDENTIALISM_PORTALINO
+            religion      = CATHOLICISM
+            ideology      = OLIGARCHY
+        }
+    }
+}</pre>
+
+<table>
+<tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+<tr><td><code>name</code></td><td>string</td><td>Clave de localización</td></tr>
+<tr><td><code>flag</code></td><td>id</td><td>Identificador de bandera</td></tr>
+<tr><td><code>color</code></td><td>rgb</td><td>Color en el mapa</td></tr>
+<tr><td><code>capital</code></td><td>id</td><td>ID del estado capital</td></tr>
+<tr><td><code>prestige</code></td><td>double</td><td>Prestige inicial</td></tr>
+<tr><td><code>treasury</code></td><td>double</td><td>Tesoro inicial (en moneda local)</td></tr>
+<tr><td><code>manpower</code></td><td>double</td><td>Manpower disponible</td></tr>
+<tr><td><code>stability</code></td><td>double</td><td>Estabilidad (0.0 a 1.0)</td></tr>
+<tr><td><code>war_support</code></td><td>double</td><td>Apoyo bélico (0.0 a 1.0)</td></tr>
+<tr><td><code>currency</code></td><td>id</td><td>ID de CurrencyDef</td></tr>
+<tr><td><code>independence_day</code></td><td>fecha</td><td>Día de independencia (eventos anuales)</td></tr>
+<tr><td><code>history</code></td><td>block</td><td>Historia: head_of_state, government, ideology, etc.</td></tr>
+</table>
+
+<div class="note">
+  <strong>💡 Campos adicionales:</strong> Cualquier clave no reconocida se guarda
+  automáticamente en <code>vars</code> del país. Puedes agregar <code>militancy = 0.02</code>,
+  <code>consciousness = 0.05</code>, <code>mobilization_level = 0.5</code>, etc.
+  sin modificar el engine.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="personajes">7. Personajes</h2>
+
+<p>Se cargan desde <code>common/characters/</code>.</p>
+
+<pre><span class="type">character</span> JOSE_MANUEL_BALMACEDA {
+    name       = <span class="str">"CHL_JOSE_MANUEL_BALMACEDA"</span>
+    gender     = male
+    birthdate  = <span class="num">19.7.1840</span>
+    culture    = CHILEAN
+    religion   = CATHOLIC
+
+    dynasty    = BALMACEDA
+    title      = PRESIDENTE_DE_CHILE
+    leader     = [ CHL ]
+    trait      = AMBITIOUS_REFORMER
+
+    <span class="cmt"># Habilidades (clave string → int)</span>
+    martial    = <span class="num">12</span>
+    diplomacy  = <span class="num">9</span>
+    stewardship = <span class="num">11</span>
+    intrigue   = <span class="num">7</span>
+    popularity = <span class="num">60.0</span>
+}</pre>
+
+<table>
+<tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+<tr><td><code>name</code></td><td>string</td><td>Clave de localización</td></tr>
+<tr><td><code>gender</code></td><td>id</td><td><code>male</code> o <code>female</code></td></tr>
+<tr><td><code>birthdate</code></td><td>fecha</td><td>Fecha de nacimiento</td></tr>
+<tr><td><code>death</code></td><td>fecha</td><td>Fecha de muerte (opcional)</td></tr>
+<tr><td><code>culture</code>, <code>religion</code></td><td>id</td><td>Cultura y religión del personaje</td></tr>
+<tr><td><code>dynasty</code></td><td>id</td><td>Dinastía a la que pertenece</td></tr>
+<tr><td><code>leader</code></td><td>array</td><td>Países que puede liderar</td></tr>
+<tr><td><code>trait</code></td><td>id</td><td>Rasgo de personalidad (repetible)</td></tr>
+<tr><td><code>spouse</code>, <code>father</code>, <code>mother</code></td><td>id</td><td>Relaciones familiares</td></tr>
+<tr><td><code>children</code></td><td>array</td><td>Hijos con birthdate</td></tr>
+<tr><td><code>martial</code>, <code>diplomacy</code>, ...</td><td>double</td><td>Skills (extensibles, claves libres)</td></tr>
+</table>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="edificios">8. Edificios</h2>
+
+<pre><span class="type">building</span> COPPER_MINE_I {
+    name     = <span class="str">"BUILDING_COPPER_MINE_I_NAME"</span>
+    category = EXTRACTION
+    placement = PROVINCE          <span class="cmt"># PROVINCE, STATE, o COUNTRY</span>
+    max_level = <span class="num">5</span>
+
+    <span class="cmt"># Requisitos</span>
+    allowed_terrain   = [ MOUNTAINS HILLS ]
+    requires_resource = COPPER_ORE
+    required_tech     = IRON_WORKING
+
+    <span class="cmt"># Construcción</span>
+    construction_cost = {
+        TIMBER    = <span class="num">50.0</span>
+        STONE     = <span class="num">30.0</span>
+        TIME_DAYS = <span class="num">365</span>
+    }
+
+    <span class="cmt"># Extracción de recurso</span>
+    exploitation = {
+        resource        = COPPER_ORE
+        rate            = <span class="num">0.02</span>
+        efficiency      = <span class="num">0.75</span>
+    }
+
+    <span class="cmt"># Efectos</span>
+    modifiers = {
+        local_production_efficiency = <span class="num">0.10</span>
+        local_employment            = <span class="num">100.0</span>
+    }
+
+    store_capacity = <span class="num">5000.0</span>
+    build_time_days = <span class="num">365</span>
+    slot_cost = <span class="num">1</span>
+}</pre>
+
+<p style="margin-top:12px">Las categorías de edificios se definen aparte:</p>
+<pre><span class="type">building_category</span> EXTRACTION {
+    name  = <span class="str">"BUILDING_CAT_EXTRACTION"</span>
+    icon  = <span class="str">"GFX_cat_extraction"</span>
+    color = { <span class="num">180 120 60</span> }
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="recursos">9. Recursos</h2>
+
+<pre><span class="type">resource</span> COPPER_ORE {
+    name       = <span class="str">"RESOURCE_COPPER_ORE_NAME"</span>
+    type       = STRATEGIC          <span class="cmt"># STRATEGIC, LUXURY, COMMON</span>
+    sub_type   = METAL              <span class="cmt"># METAL, WOOD, MINERAL, PRECIOUS_METAL, etc.</span>
+    unit       = <span class="str">"tons"</span>
+    isRenovable = <span class="kw">false</span>             <span class="cmt"># false = no renovable</span>
+    base_value = <span class="num">8.0</span>                <span class="cmt"># Valor base en Reales de a Ocho por unidad</span>
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="tecnologias">10. Tecnologías</h2>
+
+<pre><span class="type">tech</span> MINERIA_AVANZADA {
+    name     = <span class="str">"TECH_MINERIA_AVANZADA_NAME"</span>
+    category = MINING_TECH
+    era      = INDUSTRIAL_ERA_1
+    base_cost = <span class="num">500.0</span>
+    start_tech = <span class="kw">yes</span>               <span class="cmt"># yes = disponible desde el inicio</span>
+    prerequisites = [ MINERIA_BASICA ]
+
+    effect {
+        mining_output = <span class="num">0.15</span>
+    }
+}</pre>
+
+<p>Las categorías y eras se definen aparte:</p>
+<pre><span class="type">tech_category</span> MINING_TECH {
+    name     = <span class="str">"CAT_MINERIA_NAME"</span>
+    position = { x = <span class="num">1</span> y = <span class="num">0</span> }
+}
+
+<span class="type">era</span> INDUSTRIAL_ERA_1 {
+    name = <span class="str">"ERA_INDUSTRIAL_TEMPRANA_NAME"</span>
+    year = <span class="num">1886.0</span>
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="gobiernos">11. Gobiernos</h2>
+
+<pre><span class="type">government</span> PRESIDENTIALISM_PORTALINO {
+    name = <span class="str">"PRESIDENTIALISM_PORTALINO_NAME"</span>
+
+    head_of_state_title = PRESIDENTE_DE_LA_REPUBLICA
+    term_length  = <span class="num">5</span>
+    max_terms    = <span class="num">1</span>
+
+    factions = [ LIBERAL_REFORMISTA LIBERAL_MODERADO ]
+    active_laws = [ LAW_CENTRALIZED_GOVERNMENT ]
+
+    modifiers = { stability = <span class="num">0.10</span> authority = <span class="num">0.70</span> }
+}</pre>
+
+<p>Las facciones se definen en el mismo directorio:</p>
+<pre><span class="type">faction</span> LIBERAL_REFORMISTA {
+    name    = <span class="str">"FACTION_LIBERAL_REFORMISTA_NAME"</span>
+    leader  = JOSE_MANUEL_BALMACEDA
+    color   = { <span class="num">220 30 40</span> }
+    popularity = <span class="num">38.0</span>
+    seats   = <span class="num">0.35</span>
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="leyes">12. Leyes</h2>
+
+<pre><span class="type">law</span> LAW_CENTRALIZED_GOVERNMENT {
+    name     = <span class="str">"LAW_CENTRALIZED_GOVERNMENT_NAME"</span>
+    category = government_structure
+
+    effect {
+        centralization = <span class="num">0.15</span>
+        tax_efficiency = <span class="num">0.10</span>
+    }
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="ideologias">13. Ideologías</h2>
+
+<pre><span class="type">ideology</span> OLIGARCHY {
+    name  = <span class="str">"IDEOLOGY_OLIGARCHY_NAME"</span>
+    color = { <span class="num">200 150 50</span> }
+    icon  = <span class="str">"GFX_ideology_oligarchy"</span>
+    modifiers = { monthly_upper_strata_power = <span class="num">0.10</span> }
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="culturas">14. Culturas y Religiones</h2>
+
+<pre><span class="type">culture</span> CHILEAN {
+    name       = <span class="str">"CULTURE_CHILEAN_NAME"</span>
+    color      = { <span class="num">220 50 50</span> }
+    primary_language = SPANISH
+    heritage   = HISPANIC
+    group_id   = IBERIAN
+}</pre>
+
+<pre><span class="type">religion</span> CATHOLICISM {
+    name       = <span class="str">"RELIGION_CATHOLICISM_NAME"</span>
+    color      = { <span class="num">255 215 0</span> }
+    head_of_faith = PAPA_DE_ROMA
+    moral_authority = <span class="num">0.82</span>
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="monedas">15. Monedas</h2>
+
+<pre><span class="type">currency</span> CLP {
+    name          = <span class="str">"CURRENCY_CLP_NAME"</span>
+    symbol        = <span class="str">"$"</span>
+    exchange_rate = <span class="num">8.0</span>       <span class="cmt"># Unidades por 1 Real de a Ocho</span>
+    gold_backed   = <span class="kw">yes</span>
+    base_country  = CHL
+    prestige      = <span class="num">350.0</span>     <span class="cmt"># Importancia global (dinámica en runtime)</span>
+}</pre>
+
+<div class="note">
+  <strong>💡 Sobre el exchange_rate:</strong> Un valor más bajo = moneda más fuerte.
+  GBP (0.25) es la más fuerte, CLP (8.0) es más débil. R8 (1.0) es la referencia.
+  El prestige fluctúa durante la partida según el volumen de comercio.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="eventos">16. Eventos</h2>
+
+<pre><span class="type">event</span> CHL_FLACH_1866 {
+    title     = <span class="str">"CHL_FLACH_1866_TITLE"</span>
+    desc      = <span class="str">"CHL_FLACH_1866_DESC"</span>
+    picture   = <span class="str">"GFX_event_flach"</span>
+    mean_time = <span class="num">1825.0</span>           <span class="cmt"># MTTH en días (~5 años)</span>
+
+    trigger {
+        AND {
+            owner = CHL
+            date >= <span class="num">12.3.1866</span>
+            NOT { has_flag = FLACH_RESUELTO }
+        }
+    }
+
+    option {
+        name = <span class="str">"CHL_FLACH_1866_A"</span>
+        effect {
+            add_stability  = <span class="num">0.05</span>
+            set_flag       = FLACH_RESUELTO
+        }
+    }
+
+    option {
+        name = <span class="str">"CHL_FLACH_1866_B"</span>
+        effect {
+            add_stability  = <span class="num">-0.10</span>
+            set_flag       = FLACH_RESUELTO
+        }
+    }
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="rasgos">17. Rasgos</h2>
+
+<pre><span class="type">trait</span> AMBITIOUS_REFORMER {
+    name        = <span class="str">"TRAIT_AMBITIOUS_REFORMER_NAME"</span>
+    type        = personality
+    is_congenital = <span class="kw">false</span>
+    is_negative   = <span class="kw">false</span>
+
+    character_modifier { diplomacy = <span class="num">3</span> reform_speed = <span class="num">0.15</span> }
+    country_modifier   { monthly_legitimacy = <span class="num">0.10</span> }
+    opinion_modifier   { same_ideology = <span class="num">20</span> }
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="dinastias">18. Dinastías</h2>
+
+<pre><span class="type">dynasty</span> BALMACEDA {
+    name        = <span class="str">"DYNASTY_BALMACEDA_NAME"</span>
+    founder     = JOSE_MANUEL_BALMACEDA
+    prestige    = <span class="num">250.0</span>
+    culture     = CHILEAN
+    origin_country = CHL
+    color       = { <span class="num">150 100 200</span> }
+    members     = [ JOSE_MANUEL_BALMACEDA ]
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="pops">19. Población (Pops)</h2>
+
+<pre><span class="type">pop_stratum</span> upper_stratum {
+    name        = <span class="str">"POP_UPPER_NAME"</span>
+    is_upper    = <span class="kw">true</span>
+    manpower_rate  = <span class="num">0.02</span>
+    tax_base       = <span class="num">3.0</span>
+    political_power  = <span class="num">0.30</span>
+    literacy     = <span class="num">0.80</span>
+    base_growth_rate = <span class="num">0.005</span>
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="bookmarks">20. Bookmarks</h2>
+
+<p>Definen escenarios y sus países iniciales.</p>
+
+<pre><span class="type">bookmark</span> THE_AGE_OF_ASSUMPTION {
+    scenary_name       = <span class="str">"THE_AGE_OF_ASSUMPTION_NAME"</span>
+    start_date         = <span class="num">18.9.1886</span>
+    main_countries     = [ CHL ]
+    secondary_countries = [ PER BOL ]
+    scenary_desc       = <span class="str">"THE_AGE_OF_ASSUMPTION_DESC"</span>
+}</pre>
+
+<pre><span class="type">bookmark_country</span> CHL {
+    name    = <span class="str">"CHL_1886_NAME"</span>
+    leader  = <span class="str">"JOSE_MANUEL_BALMACEDA"</span>
+
+    armies = [
+        Ejercito_del_Norte { location = Arica strength = <span class="num">3500.0</span> type = infantry }
+    ]
+    navy = [
+        Blanco_Encalada { type = armored_frigate strength = <span class="num">85.0</span> }
+    ]
+    rivals = [ PER BOL ]
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="historia">21. Bloques de Historia</h2>
+
+<p>
+  El sistema de historia es <strong>el mecanismo central</strong> para definir la
+  situación inicial del mundo. Cada provincia, estado y país puede tener un bloque
+  <code>history { }</code> con entradas fechadas que se aplican en orden
+  cronológico hasta la fecha de inicio de la partida.
+</p>
+
+<h3>21.1 Estructura</h3>
+<pre>history {
+    <span class="num">20.10.1883</span> = {
+        <span class="cmt"># Asignaciones simples (pisan el valor anterior)</span>
+        owner      = PER
+        controller = CHL
+        stability  = <span class="num">0.55</span>
+
+        <span class="cmt"># Acumulaciones (prefijo add_ / remove_)</span>
+        add_core_of    = CHL
+        add_technology = IRON_WORKING
+        add_idea       = NATIONAL_UNITY
+        remove_core_of = BOL
+    }
+
+    <span class="num">1.1.1886</span> = {
+        controller = CHL
+        head_of_state = JOSE_MANUEL_BALMACEDA
+        government    = PRESIDENTIALISM_PORTALINO
+    }
+}</pre>
+
+<h3>21.2 Campos reconocidos por tipo de entidad</h3>
+
+<h4>Provincias</h4>
+<table>
+<tr><th>Campo</th><th>Efecto</th></tr>
+<tr><td><code>owner</code></td><td>Tag del país dueño</td></tr>
+<tr><td><code>controller</code></td><td>Tag del país controlador</td></tr>
+<tr><td><code>add_core_of</code></td><td>Añade core a un país</td></tr>
+<tr><td><code>remove_core_of</code></td><td>Quita core a un país</td></tr>
+<tr><td><em>cualquier otro</em></td><td>Se guarda en <code>vars</code> (manpower, development, etc.)</td></tr>
+</table>
+
+<h4>Estados</h4>
+<table>
+<tr><th>Campo</th><th>Efecto</th></tr>
+<tr><td><code>owner</code>, <code>controller</code></td><td>Asigna dueño/controlador del estado</td></tr>
+<tr><td><code>add_core_of</code>, <code>remove_core_of</code></td><td>Gestiona cores</td></tr>
+</table>
+
+<h4>Países</h4>
+<table>
+<tr><th>Campo</th><th>Efecto</th></tr>
+<tr><td><code>head_of_state</code></td><td>ID del personaje que es jefe de estado</td></tr>
+<tr><td><code>head_of_government</code></td><td>ID del personaje que es jefe de gobierno</td></tr>
+<tr><td><code>government</code>, <code>government_form</code></td><td>Forma de gobierno</td></tr>
+<tr><td><code>ideology</code>, <code>ruling_ideology</code>, <code>religion</code></td><td>Ideología/religión gobernante</td></tr>
+<tr><td><code>capital</code></td><td>ID del estado capital</td></tr>
+<tr><td><code>add_technology</code>, <code>set_technology</code>, <code>add_tech</code></td><td>Añade tecnología</td></tr>
+<tr><td><code>remove_technology</code></td><td>Quita tecnología</td></tr>
+<tr><td><code>add_idea</code>, <code>add_national_spirit</code></td><td>Añade idea/espíritu nacional</td></tr>
+<tr><td><code>add_law</code></td><td>Activa una ley (con categoría)</td></tr>
+<tr><td><code>add_flag</code></td><td>Activa un flag de país</td></tr>
+<tr><td><code>remove_flag</code></td><td>Desactiva un flag</td></tr>
+<tr><td><em>cualquier otro</em></td><td>Se guarda en <code>vars</code></td></tr>
+</table>
+
+<h3>21.3 El prefijo add_ / remove_</h3>
+<p>
+  El parser detecta automáticamente las claves con prefijo <code>add_</code>,
+  <code>remove_</code> o <code>set_</code> y las trata como <strong>operaciones
+  acumulativas</strong> en lugar de asignaciones. Esto significa que:
+</p>
+<ul>
+  <li><code>add_core_of = CHL</code> → añade CHL al conjunto de cores (no pisa los cores existentes)</li>
+  <li><code>remove_core_of = BOL</code> → quita BOL del conjunto de cores</li>
+  <li><code>add_technology = IRON_WORKING</code> → añade al conjunto de tecnologías</li>
+  <li><code>add_idea = NATIONAL_UNITY</code> → añade a la lista de ideas</li>
+</ul>
+
+<div class="warn">
+  <strong>⚠️ Importante:</strong> Los bloques de historia se aplican en <strong>orden
+  cronológico</strong>. La última asignación para una clave gana. Las acumulaciones
+  (<code>add_*</code>) siempre suman, nunca pisan.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="variables">22. Sistema de Variables</h2>
+
+<p>
+  RHE usa <strong>ScriptVar</strong>, un tipo variante universal que puede contener:
+  <span class="tag tag-b">null</span> <span class="tag tag-g">bool</span>
+  <span class="tag tag-y">int64</span> <span class="tag tag-r">double</span>
+  <span class="tag tag-b">string</span> <span class="tag tag-y">list</span>
+  <span class="tag tag-g">dict</span>
+</p>
+
+<p>
+  Cada entidad del juego (provincia, estado, país, personaje) tiene un
+  <code>ScriptDict vars</code> que almacena todas sus variables de runtime.
+  Cualquier clave no reconocida por el parser de definiciones se guarda
+  automáticamente en vars.
+</p>
+
+<h3>22.1 Registros de Variables</h3>
+<p>
+  Los <code>variable_def</code> definen qué variables existen para cada tipo de
+  entidad y sus valores por defecto:
+</p>
+
+<pre><span class="type">variable_def</span> province_vars {
+    manpower    = <span class="num">0.0</span>       <span class="cmt"># double</span>
+    development = <span class="num">0</span>         <span class="cmt"># int</span>
+    devastation = <span class="num">0.0</span>       <span class="cmt"># double</span>
+    population  = <span class="num">0</span>         <span class="cmt"># int</span>
+}</pre>
+
+<div class="note">
+  <strong>💡 Tip para modders:</strong> Puedes agregar nuevas variables sin tocar
+  el engine. Solo define el <code>variable_def</code> con el valor por defecto,
+  y luego úsala en cualquier <code>.tfd</code>. El sistema la reconocerá
+  automáticamente.
+</div>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="config">23. Configuración</h2>
+
+<pre><span class="type">config</span> ACTIVE {
+    config_active = <span class="str">"ULTRA"</span>
+}
+
+<span class="type">config</span> ULTRA {
+    resolution = <span class="num">1.0</span>
+}</pre>
+
+<!-- ──────────────────────────────────────── -->
+<h2 id="convenciones">24. Convenciones y Buenas Prácticas</h2>
+
+<h3>24.1 Nombres de Archivo</h3>
+<table>
+<tr><th>Directorio</th><th>Convención</th><th>Ejemplo</th></tr>
+<tr><td><code>countries/</code></td><td>TAG.tfd</td><td><code>CHL.tfd</code></td></tr>
+<tr><td><code>provinces/</code></td><td>Descriptivo o por región</td><td><code>provinces_CHL.tfd</code></td></tr>
+<tr><td><code>states/</code></td><td>Nombre de región</td><td><code>Arica.tfd</code></td></tr>
+<tr><td><code>characters/</code></td><td>characters_PAIS.tfd</td><td><code>characters_chile.tfd</code></td></tr>
+<tr><td><code>technologies/</code></td><td>tech_CATEGORIA.tfd</td><td><code>tech_mining_industry.tfd</code></td></tr>
+<tr><td><code>events/</code></td><td>PAIS_events.tfd</td><td><code>country_events/CHL/chile_events.tfd</code></td></tr>
+<tr><td><code>buildings/</code></td><td>building_defs.tfd</td><td><code>building_defs.tfd</code></td></tr>
+<tr><td><code>resources/</code></td><td>Por categoría</td><td><code>metals.tfd</code></td></tr>
+</table>
+
+<h3>24.2 Checklist para modders de Paradox</h3>
+<ul>
+  <li>✅ Archivos en <strong>UTF-8 con BOM</strong></li>
+  <li>✅ Usar <code>#</code> para comentarios de línea</li>
+  <li>✅ Las comas en arrays son opcionales: <code>[ A B C ]</code> = <code>[ A, B, C ]</code></li>
+  <li>✅ <code>yes</code>/<code>no</code> y <code>true</code>/<code>false</code> son equivalentes</li>
+  <li>✅ Fechas en formato <code>día.mes.año</code> o <code>año.mes.día</code></li>
+  <li>✅ Cada provincia debe pertenecer a exactamente un estado</li>
+  <li>✅ Cada estado debe tener dueño y controlador (en su history)</li>
+  <li>✅ Las claves no reconocidas se guardan en <code>vars</code> automáticamente</li>
+  <li>✅ Los prefijos <code>add_</code>/<code>remove_</code> son acumulativos</li>
+  <li>✅ El orden de los history blocks importa: se aplican cronológicamente</li>
+</ul>
+
+<h3>24.3 Diferencias clave con el formato Paradox</h3>
+<table>
+<tr><th>Aspecto</th><th>Paradox (HOI4/EU4)</th><th>RHE</th></tr>
+<tr><td>Encoding</td><td>UTF-8 (a veces ANSI)</td><td>UTF-8 con BOM obligatorio</td></tr>
+<tr><td>Extensiones</td><td>.txt</td><td>.tfd (también acepta .txt y .pdx)</td></tr>
+<tr><td>Comentarios</td><td>Solo <code>#</code></td><td><code>#</code> y <code>/* */</code></td></tr>
+<tr><td>Variables nuevas</td><td>Requieren definir en el engine</td><td>Se agregan automáticamente a vars</td></tr>
+<tr><td>Formato historia</td><td>Varía entre juegos</td><td>Sistema unificado con add_/remove_</td></tr>
+<tr><td>Tipos de dato</td><td>Implícitos</td><td>Detección automática (int, float, bool, string, fecha)</td></tr>
+</table>
+
+<hr style="border-color:var(--border);margin:40px 0 20px">
+<p style="color:var(--text2);font-size:0.85em">
+  Prinz Heinrich Strategy Engine — Documentación para Modders v1.0 —
+  Generado con Claude Code
+</p>
+
+</main>
+</body>
+</html>
